@@ -94,7 +94,16 @@ StyledRect {
                 id: activeText
 
                 anchors.centerIn: parent
-                text: qsTr("Active since %1").arg(Qt.formatTime(IdleInhibitor.enabledSince, GlobalConfig.services.useTwelveHourClock ? "hh:mm a" : "hh:mm"))
+                text: {
+                    const secs = Math.max(0, Math.floor((Time.date.getTime() - IdleInhibitor.enabledSince.getTime()) / 1000));
+                    const hrs = Math.floor(secs / 3600);
+                    const mins = Math.floor((secs % 3600) / 60);
+                    if (hrs > 0)
+                        return qsTr("Active for %1h %2m").arg(hrs).arg(mins);
+                    if (mins > 0)
+                        return qsTr("Active for %1m").arg(mins);
+                    return qsTr("Active for %1s").arg(secs);
+                }
                 color: Colours.palette.m3onPrimary
                 font: Tokens.font.body.builders.small.size(Math.round(Tokens.font.body.small.pointSize * 0.9)).build()
             }
