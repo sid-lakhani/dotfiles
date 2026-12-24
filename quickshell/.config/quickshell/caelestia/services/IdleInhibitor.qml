@@ -18,8 +18,8 @@ Singleton {
     PersistentProperties {
         id: props
 
-        property bool enabled
-        property date enabledSince
+        property bool enabled: true
+        property date enabledSince: new Date()
 
         reloadableId: "idleInhibitor"
     }
