@@ -21,7 +21,7 @@
             "activeTrail": true,
             "maxWindowIcons": 5,
             "occupiedBg": false,
-            "perMonitorWorkspaces": true,
+            "perMonitor": true,
             "showWindows": true,
             "shown": 5
         }

@@ -71,8 +71,8 @@ PageBase {
             last: true
             text: qsTr("Per-monitor workspaces")
             subtext: qsTr("Show each monitor's workspaces independently")
-            checked: GlobalConfig.bar.workspaces.perMonitorWorkspaces
-            onToggled: GlobalConfig.bar.workspaces.perMonitorWorkspaces = checked
+            checked: GlobalConfig.bar.workspaces.perMonitor
+            onToggled: GlobalConfig.bar.workspaces.perMonitor = checked
         }
     }
 }
